@@ -19,7 +19,7 @@ app.get("/health", (req, res): void => {
 
 app.use(router);
 
-app.get("/test-error", (req, res): void => {
+app.get("/test-error", (): void => {
   throw new Error("Test error");
 });
 

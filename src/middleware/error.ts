@@ -12,9 +12,14 @@ export const errorHandler: ErrorRequestHandler = (
   error,
   _req,
   res,
-  _next,
+  next,
 ): void => {
   console.error(error);
+  if (res.headersSent) {
+    next(error);
+    return;
+  }
+
   res.status(500).json({
     success: false,
     data: null,
