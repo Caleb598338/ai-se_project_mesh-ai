@@ -1,4 +1,4 @@
-import type { Request, Response } from "express";
+import type { Request, Response } from 'express';
 
 export const uploadDocument = (req: Request, res: Response): void => {
   res.status(201).json({
@@ -25,5 +25,9 @@ export const getDocument = (req: Request, res: Response): void => {
 };
 
 export const deleteDocument = (req: Request, res: Response): void => {
-  res.status(204).end();
+  res.status(200).json({
+    success: true,
+    data: null,
+    error: null,
+  });
 };

@@ -1,4 +1,4 @@
-import type { Request, Response } from "express";
+import type { Request, Response } from 'express';
 
 export const listChats = (req: Request, res: Response): void => {
   res.status(200).json({
@@ -25,7 +25,11 @@ export const getChat = (req: Request, res: Response): void => {
 };
 
 export const deleteChat = (req: Request, res: Response): void => {
-  res.status(204).end();
+  res.status(200).json({
+    success: true,
+    data: null,
+    error: null,
+  });
 };
 
 export const sendMessage = (req: Request, res: Response): void => {
